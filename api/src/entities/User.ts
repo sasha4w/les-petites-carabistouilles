@@ -1,22 +1,17 @@
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Entity as BaseEntity } from "./Entity";
 
 @Entity("users")
-export class User {
+export class User extends BaseEntity {
   @PrimaryGeneratedColumn()
   id!: number;
 
   @Column({ type: "varchar" })
-  name: string;
+  name!: string;
 
   @Column({ type: "varchar" })
-  mail: string;
+  mail!: string;
 
   @Column({ type: "varchar" })
-  password: string;
-
-  constructor(name: string, mail: string, password: string) {
-    this.name = name;
-    this.mail = mail;
-    this.password = password;
-  }
+  password!: string;
 }

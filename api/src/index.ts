@@ -3,6 +3,9 @@ import express from "express";
 import { AppDataSource } from "./datasource";
 import { createUser } from "./controllers/userController";
 
+import { validateAd } from "./use_cases/ValidateAd";
+
+
 const app = express();
 const PORT = process.env.PORT ?? 3000;
 
