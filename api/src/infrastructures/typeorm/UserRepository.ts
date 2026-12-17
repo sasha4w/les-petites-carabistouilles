@@ -9,4 +9,9 @@ export class UserRepository implements IUserRepository {
   async findById(id: number): Promise<User | null> {
     return this.dbManager.findOneBy(TypeormUserEntity, { id });
   }
+  async create(user: User): Promise<User> {
+    const newUser = this.dbManager.create(TypeormUserEntity, user);
+    await this.dbManager.save(newUser);
+    return newUser;
+  }
 }

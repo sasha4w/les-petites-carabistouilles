@@ -1,6 +1,11 @@
 import type { Ad } from "../../entities";
-import type { IAdRepository, IUserRepository  } from "../../interfaces";
-import type { IUseCase, IValidator, ValidationError, ValidationResult } from "../../interfaces";
+import type { IAdRepository, IUserRepository } from "../../interfaces";
+import type {
+  IUseCase,
+  IValidator,
+  ValidationError,
+  ValidationResult,
+} from "../../interfaces";
 
 export type CreateAdResult =
   | { success: true; ad: Ad }

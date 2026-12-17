@@ -7,12 +7,11 @@ import type {
   IValidator,
   ValidationResult,
 } from "../interfaces";
-import { AdRepository } from "../infrastructure/typeorm/AdRepository";
+import { AdRepository } from "../infrastructures/typeorm/AdRepository";
 import type { EntityManager } from "typeorm";
-import { UserRepository } from "../infrastructure/typeorm/UserRepository";
-import { AdValidator } from "../infrastructure/zod/AdValidator";
+import { UserRepository } from "../infrastructures/typeorm/UserRepository";
+import { AdValidator } from "../infrastructures/zod/AdValidator";
 import { CreateAd } from "../use_cases/Ad";
-
 
 export class AdController {
   protected adRepository: IAdRepository;
