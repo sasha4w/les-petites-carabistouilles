@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { AppDataSource } from "../datasource";
+import { DatabaseManager } from "../infrastructure/typeorm/manager";
 import { User } from "../entities/User";
 
 export async function createUser(req: Request, res: Response) {
@@ -11,7 +11,9 @@ export async function createUser(req: Request, res: Response) {
   }
 
   try {
-    const userRepository = AppDataSource.getRepository(User);
+    const userRepository = DatabaseManager.getInstance()
+      .getDataSource()
+      .getRepository(User);
     const user = userRepository.create({
       name,
       mail,
