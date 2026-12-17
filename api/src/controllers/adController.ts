@@ -1,4 +1,12 @@
-import {IRequest, IResponse} from "../interfaces";
+import type { Ad } from "../entities";
+import type {
+  IAdRepository,
+  IRequest,
+  IResponse,
+  IUserRepository,
+  IValidator,
+  ValidationResult,
+} from "../interfaces";
 import { AdRepository } from "../infrastructure/typeorm/AdRepository";
 import type { DatabaseManager } from "../infrastructure/typeorm/manager";
 import { UserRepository } from "../infrastructure/typeorm/UserRepository";
@@ -7,19 +15,24 @@ import { CreateAd } from "../use_cases/Ad";
 
 
 export class AdController {
-  protected createAdUseCase: CreateAd;
+  protected adRepository: IAdRepository;
+  protected userRepository: IUserRepository;
+  protected adValidator: IValidator<unknown, ValidationResult<Ad>>;
 
   constructor(dbManager: DatabaseManager) {
-    this.createAdUseCase = new CreateAd(
-      new AdRepository(dbManager),
-      new UserRepository(dbManager),
-      new AdValidator(),
-    );
+    this.adRepository = new AdRepository(dbManager);
+    this.userRepository = new UserRepository(dbManager);
+    this.adValidator = new AdValidator();
   }
 
   async createAd(req: IRequest): Promise<IResponse> {
     try {
-      const result = await this.createAdUseCase.execute(req.body);
+      const createAd = new CreateAd(
+        this.adRepository,
+        this.userRepository,
+        this.adValidator,
+      );
+      const result = await createAd.execute(req.body);
 
       if (!result.success) {
         if (result.reason === "user_not_found") {
