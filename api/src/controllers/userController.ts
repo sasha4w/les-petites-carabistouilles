@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { DatabaseManager } from "../infrastructure/typeorm/manager";
-import { User } from "../entities/User";
+import { User } from "../entities";
 
 export async function createUser(req: Request, res: Response) {
   const { name, mail, password } = req.body ?? {};

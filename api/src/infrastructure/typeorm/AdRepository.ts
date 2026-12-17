@@ -1,5 +1,5 @@
-import type { Ad } from "../../entities/Ad";
-import type { IAdRepository } from "../../interfaces/IAdRepository";
+import type { Ad } from "../../entities";
+import type { IAdRepository } from "../../interfaces/repositories";
 import type { DatabaseManager } from "./manager";
 import { AdSchema } from "./AdSchema";
 

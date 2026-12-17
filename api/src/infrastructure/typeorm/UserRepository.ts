@@ -1,5 +1,5 @@
-import type { User } from "../../entities/User";
-import type { IUserRepository } from "../../interfaces/IUserRepository";
+import type { User } from "../../entities";
+import type { IUserRepository } from "../../interfaces/repositories";
 import type { DatabaseManager } from "./manager";
 import { UserSchema } from "./UserSchema";
 
