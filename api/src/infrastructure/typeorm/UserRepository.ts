@@ -1,13 +1,12 @@
+import type { EntityManager } from "typeorm";
 import type { User } from "../../entities";
 import type { IUserRepository } from "../../interfaces/repositories";
-import type { DatabaseManager } from "./manager";
-import { UserSchema } from "./UserSchema";
+import { TypeormUserEntity } from "./entities/TypeormUserEntity";
 
 export class UserRepository implements IUserRepository {
-  constructor(protected dbManager: DatabaseManager) {}
+  constructor(protected dbManager: EntityManager) {}
 
   async findById(id: number): Promise<User | null> {
-    const repository = this.dbManager.getDataSource().getRepository(UserSchema);
-    return repository.findOneBy({ id });
+    return this.dbManager.findOneBy(TypeormUserEntity, { id });
   }
 }

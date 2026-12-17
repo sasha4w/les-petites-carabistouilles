@@ -1,13 +1,12 @@
+import type { EntityManager } from "typeorm";
 import type { Ad } from "../../entities";
 import type { IAdRepository } from "../../interfaces/repositories";
-import type { DatabaseManager } from "./manager";
-import { AdSchema } from "./AdSchema";
+import { TypeormAdEntity } from "./entities/TypeormAdEntity";
 
 export class AdRepository implements IAdRepository {
-  constructor(protected dbManager: DatabaseManager) {}
+  constructor(protected dbManager: EntityManager) {}
 
   async create(ad: Ad): Promise<Ad> {
-    const repository = this.dbManager.getDataSource().getRepository(AdSchema);
-    return repository.save(ad);
+    return this.dbManager.save(this.dbManager.create(TypeormAdEntity, ad));
   }
 }

@@ -8,7 +8,7 @@ import type {
   ValidationResult,
 } from "../interfaces";
 import { AdRepository } from "../infrastructure/typeorm/AdRepository";
-import type { DatabaseManager } from "../infrastructure/typeorm/manager";
+import type { EntityManager } from "typeorm";
 import { UserRepository } from "../infrastructure/typeorm/UserRepository";
 import { AdValidator } from "../infrastructure/zod/AdValidator";
 import { CreateAd } from "../use_cases/Ad";
@@ -19,7 +19,7 @@ export class AdController {
   protected userRepository: IUserRepository;
   protected adValidator: IValidator<unknown, ValidationResult<Ad>>;
 
-  constructor(dbManager: DatabaseManager) {
+  constructor(dbManager: EntityManager) {
     this.adRepository = new AdRepository(dbManager);
     this.userRepository = new UserRepository(dbManager);
     this.adValidator = new AdValidator();

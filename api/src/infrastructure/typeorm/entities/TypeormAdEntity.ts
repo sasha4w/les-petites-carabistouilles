@@ -1,31 +1,40 @@
 import type { Ad } from "../../../entities";
-import { BaseEntity, Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import {
+  BaseEntity,
+  Column,
+  CreateDateColumn,
+  Entity,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from "typeorm";
 import { TypeormUserEntity } from "./TypeormUserEntity";
 
-@Entity()
+@Entity({ name: "ads" })
 export class TypeormAdEntity extends BaseEntity implements Ad {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column()
+  @Column({ type: "varchar" })
   title!: string;
-  
-  @Column()
-  description!: string;
-  
-  @Column()
-  price!: number;
-  
-  @Column()
-  quality!: string;
-  
-  @Column()
-  place!: string;
-  
-  @Column({ type: "timestamp"})
-  createdAt!: Date;
-  
-  @ManyToOne(() => TypeormUserEntity, (user) => user.ads, { nullable: true, onDelete: "CASCADE" })
-  user!: TypeormUserEntity;
 
+  @Column({ type: "varchar", length: 500 })
+  description!: string;
+
+  @Column({ type: "int" })
+  price!: number;
+
+  @Column({ type: "varchar" })
+  quality!: string;
+
+  @Column({ type: "varchar" })
+  place!: string;
+
+  @CreateDateColumn({ type: "timestamp" })
+  createdAt!: Date;
+
+  @ManyToOne(() => TypeormUserEntity, (user) => user.ads, {
+    nullable: true,
+    onDelete: "CASCADE",
+  })
+  user!: TypeormUserEntity;
 }

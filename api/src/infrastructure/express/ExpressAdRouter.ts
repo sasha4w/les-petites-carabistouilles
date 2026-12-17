@@ -1,5 +1,5 @@
 import type { Express, Request, Response } from "express";
-import type { DatabaseManager } from "../typeorm/manager";
+import type { EntityManager } from "typeorm";
 import { AdController } from "../../controllers/adController";
 
 export class ExpressAdRouter {
@@ -7,7 +7,7 @@ export class ExpressAdRouter {
 
   constructor(
     protected app: Express,
-    protected dbManager: DatabaseManager,
+    protected dbManager: EntityManager,
   ) {
     this.adController = new AdController(this.dbManager);
   }
