@@ -3,7 +3,9 @@ import express from "express";
 import { AppDataSource } from "./datasource";
 import { createUser } from "./controllers/userController";
 
+import {createAd} from "./controllers/adController";
 import { validateAd } from "./use_cases/ValidateAd";
+import { AddAdSchema } from "./use_cases/CreateAd";
 
 
 const app = express();
@@ -16,6 +18,7 @@ app.get("/", (_req, res) => {
 });
 
 app.post("/users", createUser);
+app.post("/ads", validateAd(AddAdSchema), createAd);
 
 AppDataSource.initialize()
   .then(() => {

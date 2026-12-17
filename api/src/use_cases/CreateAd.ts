@@ -9,17 +9,8 @@ export const AddAdSchema = z.object({
     place: z.string().min(1, "Place is required"),
 });
 
-AddAdSchema.parse({
-    title: "Sample Ad",
-    description: "This is a sample ad description.",
-    user: 1,
-    price: 100,
-    quality: "New",
-    createdAt: "2024-06-01",
-    place: "Sample Place",
-});
 
-
+export type AddAdInput = z.infer<typeof AddAdSchema>;
 
 
 
